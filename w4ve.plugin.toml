@@ -1,0 +1,40 @@
+# joinboard: a welcome when somebody joins, and who is on every server of the
+# community. Edit [config] and reload the plugin (`!!w4ve plugin reload joinboard`).
+
+[plugin]
+id       = "joinboard"
+name     = "joinboard"
+version  = "1.0.0"
+protocol = 1
+
+[run]
+command = ["python3", "main.py"]
+
+[python]
+requires = []
+
+[config]
+# The name in "welcome to <community>!". Empty hides the welcome line.
+community = ""
+# The day it opened, YYYY-MM-DD, for "Open for 6 years, 3 weeks". Empty hides it.
+opened = ""
+# What is shown, in order: welcome, age, random, servers. "" is a blank line;
+# anything else is shown as it is ("Read the rules!").
+lines = ["welcome", "age", "random", "", "servers"]
+# One line each, picked at random. Relative to the server folder. Empty = none.
+random_file = ""
+# Languages of the greeting and how often each one comes up.
+languages = { en = 1 }
+# Optional: a JSON file {"native": {"es": 10, "en": 9}} that replaces
+# `languages` when it is there, re-read whenever it changes. A community can
+# write it from wherever it knows its members' languages.
+languages_file = ""
+# Servers listed first, in this order; the rest follow by name.
+order = []
+# Servers whose line is hidden while nobody is on them (or nobody knows).
+hide_when_empty = []
+# What clicking a server runs. "/server {name}" is Velocity's and BungeeCord's.
+# Empty = not clickable.
+server_command = "/server {name}"
+# What this server is called when it is in no community.
+here = "here"
