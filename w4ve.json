@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "joinboard",
+  "name": "joinboard",
+  "version": "1.0.0",
+  "side": "server",
+  "summary": "A welcome in your members' languages when somebody joins, and who is on every server of your community, people and bots apart.",
+  "guide": [
+    "Edit [config] in w4ve/plugins/joinboard/w4ve.plugin.toml (at least `community`), then !!w4ve plugin reload joinboard. For the other servers' lines this server has to be in a W4VE community (w4ve join)."
+  ],
+  "components": [
+    {
+      "kind": "plugin",
+      "name": "joinboard",
+      "file": "main.py",
+      "reload": "hot"
+    },
+    {
+      "kind": "plugin",
+      "name": "joinboard",
+      "file": "board.py",
+      "reload": "hot"
+    },
+    {
+      "kind": "plugin",
+      "name": "joinboard",
+      "file": "greetings.py",
+      "reload": "hot"
+    },
+    {
+      "kind": "plugin",
+      "name": "joinboard",
+      "file": "LICENSE",
+      "reload": "hot"
+    },
+    {
+      "kind": "plugin",
+      "name": "joinboard",
+      "file": "w4ve.plugin.toml",
+      "reload": "hot",
+      "keep_on_update": true
+    }
+  ]
+}
