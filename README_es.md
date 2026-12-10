@@ -9,8 +9,8 @@ TVTvirus, ¡bienvenido a MineWave!
 Open for 6 years, 3 weeks, 6 days
 > Spawn proof your shit
 
-● SMP  Alex, Steve + 6 bots
-○ CMP  1 bot
+● SMP  TVTvirus, Alex + 6 bots
+○ CMP  Steve + 1 bot
 ○ CMP2  empty
 ○ MIRROR  unknown
 ```

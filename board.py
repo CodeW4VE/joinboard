@@ -6,8 +6,8 @@ whole message can be built and checked without a server:
     welcome      TVTvirus, welcome to MineWave!          (hover: which language, why)
     age          Open for 6 years, 3 weeks, 6 days
     random       > Spawn proof your shit
-    servers      ● SMP  Alex, Steve + 6 bots      (click: /server smp)
-                 ○ CMP  1 bot                            (hover: the bots' names)
+    servers      ● SMP  TVTvirus, Alex + 6 bots      (click: /server smp)
+                 ○ CMP  Steve + 1 bot                            (hover: the bots' names)
                  ○ CMP2  empty
                  ○ MIRROR  unknown                       (its W4VE has not reported lately)
 
