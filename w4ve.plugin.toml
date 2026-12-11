@@ -4,7 +4,7 @@
 [plugin]
 id       = "joinboard"
 name     = "joinboard"
-version  = "1.0.0"
+version  = "1.1.0"
 protocol = 1
 
 [run]
@@ -38,3 +38,48 @@ hide_when_empty = []
 server_command = "/server {name}"
 # What this server is called when it is in no community.
 here = "here"
+
+# Every word joinboard writes itself. Change any of them (to put it in your
+# language, or to make it funnier); delete a line to go back to the default.
+# {words} in braces are filled in.
+[config.text]
+age = "Open for {time}"          # {time} = "6 years, 3 weeks, 6 days"
+opened_today = "Opened today"
+separator = ", "
+random_prefix = "> "
+here_mark = "● "                 # before the server you are on
+other_mark = "○ "                # before the others
+you_are_here = "You are here"    # hover on your server
+go_to = "Go to {name}"           # hover on the others
+empty = "empty"
+unknown = "unknown"              # that server has not reported lately
+bot = "{n} bot"
+bots = "{n} bots"
+with_bots = "+ {bots}"           # after people's names: "Steve + 2 bots"
+native_one = "{language} · native language of {n} member"
+native = "{language} · native language of {n} members"
+
+# Singular and plural of each unit of the age.
+[config.text.units]
+year = ["year", "years"]
+month = ["month", "months"]
+week = ["week", "weeks"]
+day = ["day", "days"]
+
+# Your own wording of the welcome, per language; {name} is the community.
+# It wins over the built-in one, and a code the plugin does not know becomes a
+# new language (give it a weight in `languages` too).
+[config.text.greetings]
+# en = "welcome home, {name} missed you!"
+# es = "¡bienvenido a {name}, no rompas nada!"
+# pirate = "ahoy, welcome aboard {name}!"
+
+# Colours: one of Minecraft's 16 names (gray, aqua, gold...) or "#RRGGBB".
+[config.colors]
+player = "yellow"       # whoever joined
+community = "aqua"      # the community's name
+text = "white"          # the welcome, the random line, people's names
+muted = "gray"          # "Open for", the prefix, bots, hovers
+number = "yellow"       # the numbers in the age
+faint = "dark_gray"     # "empty", "unknown", the other servers' mark
+here_mark = "white"     # the mark of the server you are on

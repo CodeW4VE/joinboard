@@ -21,7 +21,7 @@ from w4ve_plugin import Plugin  # noqa: E402  (W4VE puts the SDK on the path)
 
 import board  # noqa: E402
 
-plugin = Plugin("joinboard", "1.0.0", name="joinboard")
+plugin = Plugin("joinboard", "1.1.0", name="joinboard")
 
 _files = {}          # path -> (mtime, parsed)
 _warned = set()
@@ -60,11 +60,11 @@ def _languages(cfg):
     counts = _read(cfg["languages_file"], json.loads)
     counts = counts.get("native") if isinstance(counts, dict) else None
     source = counts if isinstance(counts, dict) and counts else cfg["languages"]
-    weights, unknown = board.language_weights(source)
+    weights, unknown = board.language_weights(source, cfg["text"]["greetings"])
     for code in unknown:
         if code not in _warned:
             _warned.add(code)
-            plugin.log('no greeting for language "%s" yet (greetings.py)' % code, "warning")
+            plugin.log('no greeting for language "%s": add it under [config.text.greetings]' % code, "warning")
     return weights, (counts if isinstance(counts, dict) else None)
 
 

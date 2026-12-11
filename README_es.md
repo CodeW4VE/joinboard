@@ -19,6 +19,7 @@ Open for 6 years, 3 weeks, 6 days
 - **Personas y bots por separado, se llamen como se llamen los bots.** Los fake players de Carpet entran desde `local`, y W4VE lo lee de la consola. Si pasas el mouse por "+ 6 bots", ves sus nombres.
 - **Desconocido no es vacío.** Un server que no reportó hace rato dice `unknown`, no `empty`.
 - **El saludo sale en los idiomas de tus miembros.** Trae 57 idiomas, cada uno con su orden de palabras. Tú decides cuánto sale cada uno, o lo apuntas a un archivo que tu comunidad mantiene al día.
+- **Cada palabra y cada color son tuyos.** "Open for", "empty", "+ 6 bots", el propio saludo: todo está en la config, así que el tablero puede hablar tu idioma o tener los chistes de tu server.
 - **No hay que instalar nada.** No tiene dependencias, y no hacen falta contraseñas de RCON de los otros servers, ni MultiRcon, ni ningún mod.
 
 ## Requisitos
@@ -46,6 +47,39 @@ Todo va en `[config]`, dentro de `w4ve.plugin.toml`:
 | `hide_when_empty` | Servers cuya línea no sale mientras no haya nadie. | `[]` |
 | `server_command` | Lo que ejecuta el click en un server. Si está vacío, las líneas no son clicables. | `"/server {name}"` |
 | `here` | El nombre de este server cuando no está en ninguna comunidad. | `"here"` |
+| `[config.text]` | Todas las palabras que escribe joinboard. Mira abajo. | inglés |
+| `[config.colors]` | Todos los colores. Mira abajo. | los del ejemplo de arriba |
+
+### Tus palabras, tus colores
+
+`w4ve.plugin.toml` trae todos los textos y colores escritos, con su valor por defecto, para que veas qué hace cada uno. Cambia lo que quieras; si borras una línea, vuelve al valor por defecto. Lo que va entre `{llaves}` se rellena, y si te equivocas al escribirlo sale tal cual en vez de romper nada.
+
+```toml
+[config.text]
+age = "Abierto hace {time}"
+separator = " y "
+empty = "vacío"
+with_bots = "y {bots}"
+
+[config.text.units]
+year = ["año", "años"]
+week = ["semana", "semanas"]
+day = ["día", "días"]
+
+[config.text.greetings]
+es = "¡bienvenido a {name}, no rompas nada!"
+pirate = "ahoy, welcome aboard {name}!"   # un idioma nuevo: dale peso en `languages`
+
+[config.colors]
+player = "#FF8800"
+community = "gold"
+```
+
+Textos: `age` (`{time}`), `opened_today`, `separator`, `units` (singular y plural), `random_prefix`, `here_mark`, `other_mark`, `you_are_here`, `go_to` (`{name}`), `empty`, `unknown`, `bot` y `bots` (`{n}`), `with_bots` (`{bots}`), `native_one` y `native` (`{language}`, `{n}`, el texto al pasar el ratón por el saludo) y `greetings` (`{name}` es la comunidad; gana sobre el saludo de serie).
+
+Colores (un nombre de color de Minecraft o `#RRGGBB`): `player`, `community`, `text`, `muted`, `number`, `faint`, `here_mark`. Un color que Minecraft no acepte vuelve al de por defecto.
+
+Al actualizar joinboard se conserva tu `w4ve.plugin.toml`. Si el tuyo viene de la 1.0, todavía no tiene `[config.text]`: todo sigue funcionando con los valores por defecto, y puedes copiar la sección de este repositorio cuando la quieras.
 
 El hindi, el bengalí y el tailandés van en letras latinas a propósito. Minecraft dibuja esas escrituras sin unir las letras, y saldrían rotas.
 

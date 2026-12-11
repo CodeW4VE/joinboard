@@ -144,5 +144,94 @@ class Whole(unittest.TestCase):
         self.assertIsNone(board.message("x", cfg, weights={"en": 1}))
 
 
+SPANISH = {
+    "age": "Abierto hace {time}", "separator": " y ", "empty": "vacío", "unknown": "ni idea",
+    "bot": "{n} bot", "bots": "{n} bots", "with_bots": "y {bots}", "random_prefix": "» ",
+    "go_to": "Ir a {name}", "you_are_here": "Estás aquí", "here_mark": "> ", "other_mark": "- ",
+    "units": {"year": ["año", "años"], "month": ["mes", "meses"], "week": ["semana", "semanas"],
+              "day": ["día", "días"]},
+    "native": "{language}: lo hablan {n} miembros",
+    "greetings": {"es": "¡bienvenido a {name}, no rompas nada!", "pirate": "ahoy, welcome aboard {name}!"},
+}
+
+
+class Customised(unittest.TestCase):
+    """Every word and colour from the config: a server in Spanish, a funnier one."""
+
+    def cfg(self, **over):
+        return board.settings({"community": "MineWave", "opened": "2020-11-14",
+                               "order": ["smp", "cmp", "cmp2", "mirror"], "hide_when_empty": ["plugins"],
+                               "text": SPANISH, **over})
+
+    def test_a_whole_board_in_spanish(self):
+        msg = board.message("TVTvirus", self.cfg(), weights={"es": 1}, board=BOARD,
+                            own_players=[HUMAN, SALT] + BOTS, random_lines=["Spawn proof your shit"],
+                            today=datetime.date(2026, 12, 10))
+        self.assertEqual(plain(msg).split("\n"), [
+            "TVTvirus, ¡bienvenido a MineWave, no rompas nada!",
+            "Abierto hace 6 años y 3 semanas y 6 días",
+            "» Spawn proof your shit",
+            "",
+            "> SMP  Alex, Steve y 6 bots",
+            "- CMP  1 bot",
+            "- CMP2  vacío",
+            "- MIRROR  ni idea"])
+        cmp = board.servers_block(BOARD, [HUMAN], self.cfg())[1]
+        self.assertEqual(find(cmp, "CMP")["hoverEvent"]["contents"]["text"], "Ir a cmp")
+
+    def test_singular_units_and_the_member_hover(self):
+        today = datetime.date(2026, 12, 10)
+        cfg = self.cfg()
+        self.assertEqual(plain(board.age("2025-12-09", today, cfg["text"], cfg["colors"])),
+                         "Abierto hace 1 año y 1 día")
+        line = board.welcome("x", "MW", {"es": 1}, counts={"es": 4}, text=cfg["text"], colors=cfg["colors"])
+        self.assertEqual(line["hoverEvent"]["contents"]["text"], "Spanish: lo hablan 4 miembros")
+
+    def test_a_language_the_plugin_does_not_know_comes_from_the_config(self):
+        cfg = self.cfg()
+        weights, unknown = board.language_weights({"pirate": 1, "klingon": 1}, cfg["text"]["greetings"])
+        self.assertEqual((weights, unknown), ({"pirate": 1}, ["klingon"]))
+        line = board.welcome("TVTvirus", "MineWave", weights, text=cfg["text"], colors=cfg["colors"])
+        self.assertEqual(plain(line), "TVTvirus, ahoy, welcome aboard MineWave!")
+
+    def test_colours_by_name_or_hex_and_bad_ones_fall_back(self):
+        cfg = self.cfg(colors={"player": "#FF8800", "community": "gold", "muted": "§7", "number": 5})
+        self.assertEqual(cfg["colors"]["player"], "#FF8800")
+        self.assertEqual(cfg["colors"]["community"], "gold")
+        self.assertEqual(cfg["colors"]["muted"], "gray")
+        self.assertEqual(cfg["colors"]["number"], "yellow")
+        line = board.welcome("TVTvirus", "MineWave", {"en": 1}, text=cfg["text"], colors=cfg["colors"])
+        self.assertEqual(find(line, "TVTvirus")["color"], "#FF8800")
+        self.assertEqual(find(line, "MineWave")["color"], "gold")
+        self.assertEqual(find(board.server_line("x", "X", "#00FFAA", [], False, ""), "X")["color"], "#00FFAA")
+
+    def test_wrong_types_fall_back_one_key_at_a_time(self):
+        cfg = board.settings({"text": {"empty": ["no"], "bots": 3, "units": {"year": ["yr"], "day": ["d", "ds"]},
+                                       "greetings": {"es": 1, "en": "hi {name}"}},
+                              "colors": "red"})
+        text = cfg["text"]
+        self.assertEqual(text["empty"], "empty")
+        self.assertEqual(text["bots"], "3")
+        self.assertEqual(text["units"]["year"], ["year", "years"])
+        self.assertEqual(text["units"]["day"], ["d", "ds"])
+        self.assertEqual(text["greetings"], {"en": "hi {name}"})
+        self.assertEqual(cfg["colors"], board.COLORS)
+
+    def test_a_typo_in_a_placeholder_shows_instead_of_crashing(self):
+        cfg = board.settings({"text": {"go_to": "Go to {nmae}", "age": "Up since forever"}})
+        line = board.server_line("cmp", "CMP", "gold", [], False, "/server {name}", cfg["text"], cfg["colors"])
+        self.assertEqual(find(line, "CMP")["hoverEvent"]["contents"]["text"], "Go to {nmae}")
+        self.assertEqual(plain(board.age("2020-11-14", datetime.date(2026, 12, 10), cfg["text"])),
+                         "Up since forever")
+
+    def test_the_shipped_toml_is_exactly_the_defaults(self):
+        import tomllib
+        with open(ROOT / "w4ve.plugin.toml", "rb") as handle:
+            shipped = tomllib.load(handle)["config"]
+        cfg = board.settings(shipped)
+        self.assertEqual(cfg["text"], board.TEXT)
+        self.assertEqual(cfg["colors"], board.COLORS)
+
+
 if __name__ == "__main__":
     unittest.main()
