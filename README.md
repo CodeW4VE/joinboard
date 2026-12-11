@@ -79,7 +79,7 @@ Texts: `age` (`{time}`), `opened_today`, `separator`, `units` (singular and plur
 
 Colours (a Minecraft colour name or `#RRGGBB`): `player`, `community`, `text`, `muted`, `number`, `faint`, `here_mark`. A colour Minecraft would not take falls back to the default.
 
-Updating joinboard keeps your `w4ve.plugin.toml`. If yours comes from 1.0, it has no `[config.text]` yet: everything still works with the defaults, and you can copy the section from this repository when you want it.
+Updating joinboard keeps your `w4ve.plugin.toml`. If yours comes from 1.0, it has no `[config.text]` yet: everything still works with the defaults, and W4VE leaves the new file next to yours as `w4ve.plugin.toml.new`, so you can copy the sections you want from there.
 
 Hindi, Bengali and Thai are written in Latin letters on purpose. Minecraft draws those scripts without joining the letters, so they would come out broken.
 
