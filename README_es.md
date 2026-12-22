@@ -4,22 +4,15 @@
 
 Una bienvenida cuando alguien entra a tu server de Minecraft, y quién está en cada server de tu comunidad. Es el primer plugin nativo de [W4VE](https://github.com/CodeW4VE/w4ve).
 
-```
-TVTvirus, ¡bienvenido a MineWave!
-Open for 6 years, 3 weeks, 6 days
-> Spawn proof your shit
+![El tablero en el chat: la bienvenida, hace cuánto abrió el server y quién está en cada uno de los cuatro servers](docs/img/joinboard.jpg)
 
-● SMP  TVTvirus, Alex + 6 bots
-○ CMP  Steve + 1 bot
-○ CMP2  empty
-○ MIRROR  unknown
-```
+*Cuatro servers de una comunidad. Con el mouse encima de "+ 3 bots" se ven sus nombres. MIRROR está apagado, por eso dice "unknown".*
 
 - **Todos los servers de la comunidad, una línea cada uno.** Haces click en uno y vas para allá (`/server <nombre>`). El tuyo sale marcado y en negrita.
 - **Personas y bots por separado, se llamen como se llamen los bots.** Los fake players de Carpet entran desde `local`, y W4VE lo lee de la consola. Si pasas el mouse por "+ 6 bots", ves sus nombres.
 - **Desconocido no es vacío.** Un server que no reportó hace rato dice `unknown`, no `empty`.
 - **El saludo sale en los idiomas de tus miembros.** Trae 57 idiomas, cada uno con su orden de palabras. Tú decides cuánto sale cada uno, o lo apuntas a un archivo que tu comunidad mantiene al día.
-- **Cada palabra y cada color son tuyos.** "Open for", "empty", "+ 6 bots", el propio saludo: todo está en la config, así que el tablero puede hablar tu idioma o tener los chistes de tu server.
+- **Cada palabra y cada color son tuyos.** "Open for", "empty", "+ 6 bots", el propio saludo: todo está en la config, así que el tablero puede hablar tu idioma.
 - **No hay que instalar nada.** No tiene dependencias, y no hacen falta contraseñas de RCON de los otros servers, ni MultiRcon, ni ningún mod.
 
 ## Requisitos

@@ -4,22 +4,15 @@
 
 A welcome when somebody joins your Minecraft server, and who is on every server of your community. The first native plugin for [W4VE](https://github.com/CodeW4VE/w4ve).
 
-```
-TVTvirus, welcome to MineWave!
-Open for 6 years, 3 weeks, 6 days
-> Spawn proof your shit
+![The board in chat: a welcome, how long the server has been open, and who is on each of the four servers](docs/img/joinboard.jpg)
 
-● SMP  TVTvirus, Alex + 6 bots
-○ CMP  Steve + 1 bot
-○ CMP2  empty
-○ MIRROR  unknown
-```
+*Four servers of one community. Hovering over "+ 3 bots" shows their names. MIRROR is turned off, so it says "unknown".*
 
 - **Every server of the community, one line each.** Click one to go there (`/server <name>`). The one you are on is marked and bold.
 - **People and bots apart, whatever the bots are called.** Carpet's fake players log in from `local`, and W4VE reads that off the console. Hover over "+ 6 bots" to see their names.
 - **Unknown is not empty.** A server that has not reported lately says `unknown`, not `empty`.
 - **The welcome comes in your members' languages.** 57 of them, each with its own word order. You decide how often each one comes up, or point it at a file your community keeps up to date.
-- **Every word and colour is yours.** "Open for", "empty", "+ 6 bots", the welcome itself: all of it is in the config, so the board can speak your language or your server's jokes.
+- **Every word and colour is yours.** "Open for", "empty", "+ 6 bots", the welcome itself: all of it is in the config, so the board can speak your language.
 - **Nothing to install.** It has no dependencies, and it needs no RCON passwords to the other servers, no MultiRcon and no mod.
 
 ## Requirements
@@ -27,11 +20,11 @@ Open for 6 years, 3 weeks, 6 days
 - W4VE running the server (`w4ve run`).
 - For the other servers' lines: the server is in a W4VE community (`w4ve join <hub> <code>`). Without one, joinboard shows this server alone.
 
-## Install
+## Installation
 
 Copy this folder into `w4ve/plugins/joinboard/` in your server folder, edit `[config]` in `w4ve.plugin.toml`, and start the server (or `!!w4ve plugin reload joinboard`).
 
-## Config
+## Configuration
 
 All of it lives in `[config]` in `w4ve.plugin.toml`:
 
@@ -95,4 +88,4 @@ Each server's W4VE reads its own console: who logged in, from where, and who lef
 
 ## License
 
-MIT
+[MIT](LICENSE)
