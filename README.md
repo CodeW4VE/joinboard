@@ -4,9 +4,9 @@
 
 A welcome when somebody joins your Minecraft server, and who is on every server of your community. The first native plugin for [W4VE](https://github.com/CodeW4VE/w4ve).
 
-![The board in chat: a welcome, how long the server has been open, and who is on each of the four servers](docs/img/joinboard.jpg)
+![The board in chat: a welcome, how long the server has been open, and who is on each of the four servers](docs/img/joinboard.gif)
 
-*Four servers of one community. Hovering over "+ 3 bots" shows their names. MIRROR is turned off, so it says "unknown".*
+*TVTvirus joins SMP. CMP and CMP2 are empty. MIRROR has stopped reporting, so its player count is unknown.*
 
 - **Every server of the community, one line each.** Click one to go there (`/server <name>`). The one you are on is marked and bold.
 - **People and bots apart, whatever the bots are called.** Carpet's fake players log in from `local`, and W4VE reads that off the console. Hover over "+ 6 bots" to see their names.
